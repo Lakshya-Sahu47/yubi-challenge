@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Voice-agent audit architecture</title>
+  <desc id="desc">Synthetic calls and pasted transcripts share canonicalization and thirteen deterministic checks. The batch evaluation keeps labels separate, then reports statistics, drift signals, evidence, and a SHA-256 audit chain.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#34363a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="dottedArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1 9 5 1 9" fill="none" stroke="#b47c4c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+
+  </defs>
+
+  <rect fill="#f8f6ef" x="0" y="0" width="1440" height="1040" rx="12"/>
+  <path d="M34 112c320-4 680 3 1370-2" fill="none" stroke="#d8d2c7" stroke-width="1.5"/>
+  <circle cx="65" cy="58" r="25" fill="#e7ede8" stroke="#34363a" stroke-width="1.8"/>
+  <path d="M49 59h7l4-9 6 19 6-14 4 7h7" fill="none" stroke="#728a83" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="112" y="55" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700">Voice-agent audit</text>
+  <text x="112" y="82" fill="#6a625b" font-family="Georgia, serif" font-size="16" font-style="italic">A trace goes in; evidence and a checkable record come out.</text>
+  <text x="1370" y="69" text-anchor="end" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">ENGINEERING NOTE  ·  PROBLEM 04</text>
+
+  <rect x="28" y="136" width="1384" height="284" rx="15" fill="#f2f4f0" stroke="#c4cec6" stroke-width="1.4"/>
+  <text x="52" y="166" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BATCH EVALUATION  /  SYNTHETIC TRAFFIC</text>
+
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M247 260c20-2 28-2 49 0"/>
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M471 260c18-2 31-1 48 0"/>
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M724 260c18-2 27-1 44 0"/>
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M976 260c18-2 29-1 46 0"/>
+
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="48" y="193" width="199" height="132" rx="10" fill="#fffdf8"/>
+  <text x="68" y="220" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">simulator.py</text>
+  <text x="68" y="252" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Synthetic calls</text>
+  <text x="68" y="278" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="16">deterministic traces</text>
+  <text x="68" y="301" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">labels kept aside</text>
+
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="296" y="193" width="175" height="132" rx="10" fill="#fffdf8"/>
+  <text x="316" y="220" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">runner.py</text>
+  <text x="316" y="252" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Batch runner</text>
+  <text x="316" y="278" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="16">1,000-call chunks</text>
+  <text x="316" y="301" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">time budget</text>
+
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="520" y="193" width="204" height="132" rx="10" fill="#fffdf8"/>
+  <text x="540" y="220" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">normalize.py</text>
+  <text x="540" y="252" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Canonicalize</text>
+  <text x="540" y="278" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="16">text + digit views</text>
+  <text x="540" y="301" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">Unicode · spacing · speech</text>
+
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="770" y="193" width="206" height="132" rx="10" fill="#e8eeea"/>
+  <text x="790" y="220" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">engine.py · rules.py</text>
+  <text x="790" y="252" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">13 invariant checks</text>
+  <text x="790" y="278" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="16">trace predicates</text>
+  <text x="790" y="301" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">R01–R13</text>
+
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="1022" y="193" width="340" height="132" rx="10" fill="#f4e9dc"/>
+  <text x="1042" y="220" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">AUDITOR OUTPUT</text>
+  <text x="1042" y="252" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Verdict + evidence</text>
+  <text x="1042" y="278" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="16">rule ID and event index</text>
+  <text x="1042" y="301" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">no ground-truth labels</text>
+
+  <path fill="none" stroke="#b47c4c" stroke-width="2.1" stroke-dasharray="5 7" stroke-linecap="round" marker-end="url(#dottedArrow)" d="M147 326c0 8 20 11 43 17"/>
+  <rect x="49" y="343" width="260" height="52" rx="8" fill="#fbf0e5" stroke="#b47c4c" stroke-width="1.6"/>
+  <text x="66" y="365" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2" fill="#9b6639">SEPARATE SCORING STREAM</text>
+  <text x="66" y="385" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">labels join after verdicts</text>
+  <path fill="none" stroke="#b47c4c" stroke-width="2.1" stroke-dasharray="5 7" stroke-linecap="round" marker-end="url(#dottedArrow)" d="M179 395c-2 84-139 100-139 280h150v60"/>
+
+  <rect x="28" y="453" width="1384" height="205" rx="15" fill="#f5f0e8" stroke="#d4cabc" stroke-width="1.4"/>
+  <text x="52" y="483" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">LIVE PLAYGROUND  /  PASTED TEXT ONLY</text>
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="56" y="508" width="240" height="105" rx="10" fill="#fffdf8"/>
+  <text x="78" y="536" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">BROWSER</text>
+  <text x="78" y="568" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Transcript text</text>
+  <text x="78" y="592" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">one event per line</text>
+
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M298 560c22-3 31-3 53 0"/>
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="351" y="508" width="240" height="105" rx="10" fill="#fffdf8"/>
+  <text x="373" y="536" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">server.py</text>
+  <text x="373" y="568" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Parse + map lines</text>
+  <text x="373" y="592" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">same auditor as batch</text>
+
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M591 558c42-34 58-143 29-233"/>
+  <text x="610" y="455" fill="#6a625b" font-family="Georgia, serif" font-size="16" font-style="italic">same normalizer + rules</text>
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="1099" y="508" width="274" height="105" rx="10" fill="#fffdf8"/>
+  <text x="1123" y="536" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">playground.html</text>
+  <text x="1123" y="568" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Review evidence</text>
+  <text x="1123" y="592" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">severity · line · normalized text</text>
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M1210 326c40 42 44 101 26 182"/>
+
+  <text x="52" y="711" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">REPORTING, MONITORING &amp; AUDIT TRAIL</text>
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M1080 325c0 150-1 238-1 355H190v55"/>
+
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="50" y="735" width="280" height="120" rx="10" fill="#fffdf8"/>
+  <text x="74" y="763" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">report.py</text>
+  <text x="74" y="795" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Score + assemble</text>
+  <text x="74" y="820" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="16">verdicts with separate labels</text>
+  <text x="74" y="842" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">builds review artifacts</text>
+
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="385" y="735" width="280" height="120" rx="10" fill="#fffdf8"/>
+  <text x="409" y="763" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">stats.py</text>
+  <text x="409" y="795" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Confidence + drift</text>
+  <text x="409" y="820" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="16">Wilson · adjusted bound · CUSUM</text>
+  <text x="409" y="842" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">synthetic shift is R05</text>
+
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="720" y="735" width="280" height="120" rx="10" fill="#fffdf8"/>
+  <text x="744" y="763" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">auditlog.py</text>
+  <text x="744" y="795" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">SHA-256 block chain</text>
+  <text x="744" y="820" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="16">verdicts + block digests</text>
+  <text x="744" y="842" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">head included in reports</text>
+
+  <rect stroke="#34363a" stroke-width="2.2" stroke-linejoin="round" x="1055" y="735" width="280" height="120" rx="10" fill="#e8eeea"/>
+  <text x="1079" y="763" fill="#65706d" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.2">OUT/</text>
+  <text x="1079" y="795" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700">Dashboard + reports</text>
+  <text x="1079" y="820" fill="#34363a" font-family="Segoe UI, Arial, sans-serif" font-size="16">HTML · Markdown · JSON</text>
+  <text x="1079" y="842" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">plus audit_log.jsonl</text>
+
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M330 795c20-1 34-1 55 0"/>
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M330 750c151-57 331-57 390-15"/>
+  <path fill="none" stroke="#34363a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)" d="M330 742c306-84 637-77 740-13"/>
+
+  <path d="M52 905c270-2 703 3 1338 0" fill="none" stroke="#d8d2c7" stroke-width="1.4"/>
+  <text x="52" y="939" fill="#6a625b" font-family="Georgia, serif" font-size="16" font-style="italic">Synthetic labels support evaluation; they are never an input to the auditor.</text>
+  <text x="1380" y="939" text-anchor="end" fill="#565c5a" font-family="Segoe UI, Arial, sans-serif" font-size="14">Trace text, no audio or ASR stage</text>
+</svg>
